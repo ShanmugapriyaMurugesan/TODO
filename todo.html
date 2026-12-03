@@ -1,0 +1,43 @@
+<html>
+    <head>
+    <link rel="stylesheet" href="demo1.css">
+    </head>
+    <div class="container">
+    <h1> TODO LIST</h1>
+    <input type="textbox" id="i" >
+    <button type="" onclick = "app()" id="add">Add</button>
+    <div class="popup">
+        <h1>Woohoo, crushed it! 🎉</h1>
+        <img src="done.gif" alt="img not">
+    </div>
+    <ul id="l">
+    </ul>
+    </div>
+
+    <script>
+        var l = document.getElementById("l")
+        var i = document.getElementById("i")
+        var pop = document.querySelector(".popup")
+        if (localStorage.getItem("todo")) {
+            l.innerHTML = localStorage.getItem("todo")
+        }
+        function app()
+        {
+            var le =document.createElement("ul")
+            le.innerHTML = i.value + " <button onclick='del(event)' id='del'>✅</button>"
+            l.append(le)
+            localStorage.setItem("todo",l.innerHTML)
+            l.innerHTML= localStorage.getItem("todo")
+            i.value =" ";
+
+        }
+        function del(event)
+        {
+            event.target.parentElement.remove()
+            localStorage.setItem("todo",l.innerHTML)
+                pop.style.display = "block"
+                setTimeout(function() {
+                    pop.style.display = "none";}, 2000)
+        }
+    </script>
+</html>
